@@ -208,14 +208,3 @@ class Aiff(Type):
             mime=Aiff.MIME,
             extension=Aiff.EXTENSION
         )
-
-    def match(self, buf):
-        return (len(buf) > 11 and
-                buf[0] == 0x46 and
-                buf[1] == 0x4F and
-                buf[2] == 0x52 and
-                buf[3] == 0x4D and
-                buf[8] == 0x41 and
-                buf[9] == 0x49 and
-                buf[10] == 0x46 and
-                buf[11] == 0x46)
