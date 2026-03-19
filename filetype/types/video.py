@@ -109,7 +109,10 @@ class Mov(IsoBmff):
             return False
 
         major_brand, minor_version, compatible_brands = self._get_ftyp(buf)
-        return major_brand == 'qt  '
+        for brand in compatible_brands:
+            if brand in ['qt ', 'quicktime']:
+                return True
+        return major_brand in ['qt ', 'quicktime']
 
 
 class Avi(Type):
@@ -209,7 +212,6 @@ class Mpeg(Type):
 
 class M3gp(Type):
     """Implements the 3gp video type matcher."""
-
     MIME = 'video/3gpp'
     EXTENSION = '3gp'
 
@@ -220,11 +222,11 @@ class M3gp(Type):
         )
 
     def match(self, buf):
-        return (len(buf) > 10 and
-                buf[4] == 0x66 and
-                buf[5] == 0x74 and
-                buf[6] == 0x79 and
-                buf[7] == 0x70 and
-                buf[8] == 0x33 and
-                buf[9] == 0x67 and
-                buf[10] == 0x70)
+        if not self._is_isobmff(buf):
+            return False
+
+        major_brand, minor_version, compatible_brands = self._get_ftyp(buf)
+        for brand in compatible_brands:
+            if brand.startswith('3gp'):
+                return True
+        return major_brand.startswith('3gp')
