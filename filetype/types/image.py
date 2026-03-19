@@ -103,9 +103,6 @@ class Apng(Type):
                 data_length = int.from_bytes(buf[i:i+4], byteorder="big")
                 i += 4
 
-                chunk_type = buf[i:i+4].decode("ascii", errors='ignore')
-                i += 4
-
                 # acTL chunk in APNG must appear before IDAT
                 # IEND is end of PNG
                 if (chunk_type == "IDAT" or chunk_type == "IEND"):
