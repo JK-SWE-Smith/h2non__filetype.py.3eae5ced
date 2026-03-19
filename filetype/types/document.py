@@ -7,8 +7,6 @@ from .base import Type
 
 class ZippedDocumentBase(Type):
     def match(self, buf):
-        # start by checking for ZIP local file header signature
-        idx = self.search_signature(buf, 0, 6000)
         if idx != 0:
             return
 
