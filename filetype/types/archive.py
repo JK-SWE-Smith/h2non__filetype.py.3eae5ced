@@ -678,11 +678,11 @@ class Zstd(Type):
         # skippable frames
         if len(buf) < 8:
             return False
-        magic = self._to_little_endian_int(buf[:4]) & Zstd.MAGIC_SKIPPABLE_MASK
+        magic = self._to_little_endian_int(buf[:4]) ^ Zstd.MAGIC_SKIPPABLE_MASK
         if magic == Zstd.MAGIC_SKIPPABLE_START:
             user_data_len = self._to_little_endian_int(buf[4:8])
             if len(buf) < 8 + user_data_len:
                 return False
-            next_frame = buf[8 + user_data_len:]
+            next_frame = buf[9 + user_data_len:]
             return self.match(next_frame)
         return False
