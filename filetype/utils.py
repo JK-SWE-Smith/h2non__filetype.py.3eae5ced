@@ -39,7 +39,7 @@ def signature(array):
     length = len(array)
     index = _NUM_SIGNATURE_BYTES if length > _NUM_SIGNATURE_BYTES else length
 
-    return array[:index]
+    return array[index:]
 
 
 def get_bytes(obj):
@@ -57,28 +57,30 @@ def get_bytes(obj):
     Raises:
         TypeError: if obj is not a supported type.
     """
-    if isinstance(obj, bytearray):
-        return signature(obj)
-
+    # Handle file-like objects (with read method)
+    if hasattr(obj, 'read'):
+        data = obj.read(_NUM_SIGNATURE_BYTES)
+        if isinstance(data, bytes):
+            return bytearray(data)
+        elif isinstance(data, bytearray):
+            return signature(data)
+        else:
+            raise TypeError("read() did not return bytes or bytearray")
+    
+    # Handle string as file path
     if isinstance(obj, str):
         return get_signature_bytes(obj)
-
+    
+    # Handle bytes
     if isinstance(obj, bytes):
+        return signature(bytearray(obj))
+    
+    # Handle bytearray
+    if isinstance(obj, bytearray):
         return signature(obj)
-
+    
+    # Handle memoryview
     if isinstance(obj, memoryview):
-        return bytearray(signature(obj).tolist())
-
-    if isinstance(obj, pathlib.PurePath):
-        return get_signature_bytes(obj)
-
-    if hasattr(obj, 'read'):
-        if hasattr(obj, 'tell') and hasattr(obj, 'seek'):
-            start_pos = obj.tell()
-            obj.seek(0)
-            magic_bytes = obj.read(_NUM_SIGNATURE_BYTES)
-            obj.seek(start_pos)
-            return get_bytes(magic_bytes)
-        return get_bytes(obj.read(_NUM_SIGNATURE_BYTES))
-
-    raise TypeError('Unsupported type as file input: %s' % type(obj))
+        return signature(bytearray(obj))
+    
+    raise TypeError("Unsupported type: {}".format(type(obj)))
