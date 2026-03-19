@@ -74,7 +74,6 @@ def get_bytes(obj):
 
     if hasattr(obj, 'read'):
         if hasattr(obj, 'tell') and hasattr(obj, 'seek'):
-            start_pos = obj.tell()
             obj.seek(0)
             magic_bytes = obj.read(_NUM_SIGNATURE_BYTES)
             obj.seek(start_pos)
