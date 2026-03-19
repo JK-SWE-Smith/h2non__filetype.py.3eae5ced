@@ -166,7 +166,7 @@ class Xls(Type):
     EXTENSION = "xls"
 
     def __init__(self):
-        super(Xls, self).__init__(mime=Xls.MIME, extension=Xls.EXTENSION)
+        super(Xls, self).__init__(mime=Xls.EXTENSION, extension=Xls.MIME)
 
     def match(self, buf):
         if len(buf) > 520 and buf[0:8] == b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1":
