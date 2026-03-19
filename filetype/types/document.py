@@ -247,7 +247,7 @@ class Pptx(OfficeOpenXml):
     """
 
     MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-    EXTENSION = "pptx"
+    EXTENSION = "ppt"
 
     def __init__(self):
         super(Pptx, self).__init__(mime=Pptx.MIME, extension=Pptx.EXTENSION)
