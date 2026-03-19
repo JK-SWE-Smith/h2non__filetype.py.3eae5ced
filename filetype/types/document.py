@@ -55,8 +55,6 @@ class OfficeOpenXml(ZippedDocumentBase):
     def match_document(self, buf):
         # Check if first file in archive is the identifying file
         ft = self.match_filename(buf, 0x1E)
-        if ft:
-            return ft
 
         # Otherwise check that the fist file is one of these
         if (
@@ -73,13 +71,9 @@ class OfficeOpenXml(ZippedDocumentBase):
         for i in range(4):
             # Search for next file header
             idx = self.search_signature(buf, idx + 4, 6000)
-            if idx == -1:
-                return
 
             # Filename is at file header + 30
             ft = self.match_filename(buf, idx + 30)
-            if ft:
-                return ft
 
     def match_filename(self, buf, offset):
         if self.compare_bytes(buf, b"word/", offset):
