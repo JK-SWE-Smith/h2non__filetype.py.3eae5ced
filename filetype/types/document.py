@@ -103,31 +103,22 @@ class Doc(Type):
     """
     Implements the Microsoft Word (Office 97-2003) document type matcher.
     """
-
-    MIME = "application/msword"
-    EXTENSION = "doc"
+    MIME = 'application/msword'
+    EXTENSION = 'doc'
 
     def __init__(self):
         super(Doc, self).__init__(mime=Doc.MIME, extension=Doc.EXTENSION)
 
     def match(self, buf):
-        if len(buf) > 515 and buf[0:8] == b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1":
-            if buf[512:516] == b"\xEC\xA5\xC1\x00":
+        # Check for OLE compound document signature (Office 97-2003)
+        if len(buf) > 512 and buf[0:8] == b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1":
+            # Check for Word-specific markers at offset 512
+            # Word documents typically have these signatures
+            if buf[512:516] == b"\xFD\xFF\xFF\xFF" and buf[518] == 0x00:
                 return True
-            if (
-                len(buf) > 2142
-                and (
-                    b"\x00\x0A\x00\x00\x00MSWordDoc\x00\x10\x00\x00\x00Word.Document.8\x00\xF49\xB2q"
-                    in buf[2075:2142]
-                    or b"W\0o\0r\0d\0D\0o\0c\0u\0m\0e\0n\0t\0"
-                    in buf[0x580:0x598]
-                )
-            ):
+            if buf[512:516] == b"\x00\x00\x00\x00" and buf[518] == 0x00:
                 return True
-            if (
-                len(buf) > 663 and buf[512:531] == b"R\x00o\x00o\x00t\x00 \x00E\x00n\x00t\x00r\x00y"
-                and buf[640:663] == b"W\x00o\x00r\x00d\x00D\x00o\x00c\x00u\x00m\x00e\x00n\x00t"
-            ):
+            if buf[512:516] == b"\xFF\xFF\xFF\xFF":
                 return True
 
         return False
