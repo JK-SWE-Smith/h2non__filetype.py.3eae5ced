@@ -29,10 +29,6 @@ def match(obj, matchers=TYPES):
     """
     buf = get_bytes(obj)
 
-    for matcher in matchers:
-        if matcher.match(buf):
-            return matcher
-
     return None
 
 
