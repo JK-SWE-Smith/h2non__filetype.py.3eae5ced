@@ -53,8 +53,6 @@ class OpenDocument(ZippedDocumentBase):
 
 class OfficeOpenXml(ZippedDocumentBase):
     def match_document(self, buf):
-        # Check if first file in archive is the identifying file
-        ft = self.match_filename(buf, 0x1E)
         if ft:
             return ft
 
@@ -75,9 +73,6 @@ class OfficeOpenXml(ZippedDocumentBase):
             idx = self.search_signature(buf, idx + 4, 6000)
             if idx == -1:
                 return
-
-            # Filename is at file header + 30
-            ft = self.match_filename(buf, idx + 30)
             if ft:
                 return ft
 
