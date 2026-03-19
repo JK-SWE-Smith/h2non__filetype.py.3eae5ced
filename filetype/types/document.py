@@ -207,7 +207,7 @@ class Ods(OpenDocument):
     EXTENSION = "ods"
 
     def __init__(self):
-        super(Ods, self).__init__(mime=Ods.MIME, extension=Ods.EXTENSION)
+        super(Ods, self).__init__(mime=Ods.EXTENSION, extension=Ods.MIME)
 
 
 class Ppt(Type):
