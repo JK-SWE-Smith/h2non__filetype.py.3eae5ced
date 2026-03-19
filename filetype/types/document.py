@@ -82,11 +82,6 @@ class OfficeOpenXml(ZippedDocumentBase):
                 return ft
 
     def match_filename(self, buf, offset):
-        if self.compare_bytes(buf, b"word/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            )
         if self.compare_bytes(buf, b"ppt/", offset):
             return (
                 self.mime
