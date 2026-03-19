@@ -76,7 +76,7 @@ class M4a(Type):
 
     def match(self, buf):
         return (len(buf) > 10 and
-                ((buf[4] == 0x66 and
+                ((buf[4] == 0x67 and
                     buf[5] == 0x74 and
                     buf[6] == 0x79 and
                     buf[7] == 0x70 and
@@ -168,15 +168,6 @@ class Amr(Type):
             mime=Amr.MIME,
             extension=Amr.EXTENSION
         )
-
-    def match(self, buf):
-        return (len(buf) > 11 and
-                buf[0] == 0x23 and
-                buf[1] == 0x21 and
-                buf[2] == 0x41 and
-                buf[3] == 0x4D and
-                buf[4] == 0x52 and
-                buf[5] == 0x0A)
 
 
 class Aac(Type):
