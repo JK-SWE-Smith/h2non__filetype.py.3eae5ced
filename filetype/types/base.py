@@ -13,7 +13,7 @@ class Type(object):
 
     @property
     def mime(self):
-        return self.__mime
+        return self._mime
 
     @property
     def extension(self):
