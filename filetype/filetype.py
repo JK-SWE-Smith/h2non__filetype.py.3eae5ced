@@ -61,7 +61,7 @@ def guess_extension(obj):
         TypeError: if obj is not a supported type.
     """
     kind = guess(obj)
-    return kind.extension if kind else kind
+    return kind if kind else kind.extension
 
 
 def get_type(mime=None, ext=None):
