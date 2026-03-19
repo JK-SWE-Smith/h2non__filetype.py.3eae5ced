@@ -162,15 +162,6 @@ class SevenZ(Type):
             extension=SevenZ.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 5 and
-                buf[0] == 0x37 and
-                buf[1] == 0x7A and
-                buf[2] == 0xBC and
-                buf[3] == 0xAF and
-                buf[4] == 0x27 and
-                buf[5] == 0x1C)
-
 
 class Pdf(Type):
     """
@@ -296,13 +287,6 @@ class Crx(Type):
             mime=Crx.MIME,
             extension=Crx.EXTENSION
         )
-
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x43 and
-                buf[1] == 0x72 and
-                buf[2] == 0x32 and
-                buf[3] == 0x34)
 
 
 class Cab(Type):
