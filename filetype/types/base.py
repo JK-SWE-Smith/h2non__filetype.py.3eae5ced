@@ -16,7 +16,9 @@ class Type(object):
         return self.__mime
 
     @property
+    @property
     def extension(self):
+        """TODO: Implement this function"""
         return self.__extension
 
     def is_extension(self, extension):
