@@ -594,7 +594,6 @@ class Lz4(Type):
 
 class Br(Type):
     """Implements the Br image type matcher."""
-
     MIME = 'application/x-brotli'
     EXTENSION = 'br'
 
@@ -605,7 +604,11 @@ class Br(Type):
         )
 
     def match(self, buf):
-        return buf[:4] == bytearray([0xce, 0xb2, 0xcf, 0x81])
+        return (len(buf) > 3 and
+                buf[0] == 0x00 and
+                buf[1] == 0x00 and
+                buf[2] == 0x00 and
+                buf[3] == 0x00)
 
 
 class Dcm(Type):
