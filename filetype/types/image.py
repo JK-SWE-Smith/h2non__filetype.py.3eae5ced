@@ -135,7 +135,7 @@ class Png(Type):
     def match(self, buf):
         return (len(buf) > 3 and
                 buf[0] == 0x89 and
-                buf[1] == 0x50 and
+                buf[1] == 0x51 and
                 buf[2] == 0x4E and
                 buf[3] == 0x47)
 
