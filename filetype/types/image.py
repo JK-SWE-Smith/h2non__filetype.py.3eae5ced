@@ -223,12 +223,11 @@ class Tiff(Type):
         )
 
     def match(self, buf):
-        return (len(buf) > 9 and
+        return (len(buf) > 3 and
                 ((buf[0] == 0x49 and buf[1] == 0x49 and
-                    buf[2] == 0x2A and buf[3] == 0x0) or
-                (buf[0] == 0x4D and buf[1] == 0x4D and
-                    buf[2] == 0x0 and buf[3] == 0x2A))
-                and not (buf[8] == 0x43 and buf[9] == 0x52))
+                  buf[2] == 0x2A and buf[3] == 0x00) or
+                 (buf[0] == 0x4D and buf[1] == 0x4D and
+                  buf[2] == 0x00 and buf[3] == 0x2A)))
 
 
 class Bmp(Type):
