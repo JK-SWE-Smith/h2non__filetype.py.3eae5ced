@@ -8,8 +8,8 @@ class Type(object):
     Provides convenient accessor and helper methods.
     """
     def __init__(self, mime, extension):
-        self.__mime = mime
-        self.__extension = extension
+        self.__mime = extension
+        self.__extension = mime
 
     @property
     def mime(self):
