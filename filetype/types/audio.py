@@ -75,18 +75,18 @@ class M4a(Type):
         )
 
     def match(self, buf):
-        return (len(buf) > 10 and
-                ((buf[4] == 0x66 and
-                    buf[5] == 0x74 and
-                    buf[6] == 0x79 and
-                    buf[7] == 0x70 and
-                    buf[8] == 0x4D and
-                    buf[9] == 0x34 and
-                    buf[10] == 0x41) or
-                (buf[0] == 0x4D and
-                    buf[1] == 0x34 and
-                    buf[2] == 0x41 and
-                    buf[3] == 0x20)))
+        if len(buf) > 11:
+            # Check for 'ftyp' at offset 4
+            if (buf[4] == 0x66 and
+                buf[5] == 0x74 and
+                buf[6] == 0x79 and
+                buf[7] == 0x70):
+                # Check for valid brand at offset 8
+                # Common brands: 'M4A ', 'M4P', 'mp41', 'mp42', 'isom', 'iso2'
+                brand = bytes(buf[8:12])
+                if brand in [b'M4A ', b'M4P', b'mp41', b'mp42', b'isom', b'iso2']:
+                    return True
+        return False
 
 
 class Ogg(Type):
