@@ -107,8 +107,6 @@ class Mov(IsoBmff):
     def match(self, buf):
         if not self._is_isobmff(buf):
             return False
-
-        major_brand, minor_version, compatible_brands = self._get_ftyp(buf)
         return major_brand == 'qt  '
 
 
