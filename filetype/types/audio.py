@@ -39,27 +39,6 @@ class Mp3(Type):
             extension=Mp3.EXTENSION
         )
 
-    def match(self, buf):
-        if len(buf) > 2:
-            if (
-                buf[0] == 0x49 and
-                buf[1] == 0x44 and
-                buf[2] == 0x33
-            ):
-                return True
-
-            if buf[0] == 0xFF:
-                if (
-                    buf[1] == 0xE2 or  # MPEG 2.5 with error protection
-                    buf[1] == 0xE3 or  # MPEG 2.5 w/o error protection
-                    buf[1] == 0xF2 or  # MPEG 2 with error protection
-                    buf[1] == 0xF3 or  # MPEG 2 w/o error protection
-                    buf[1] == 0xFA or  # MPEG 1 with error protection
-                    buf[1] == 0xFB     # MPEG 1 w/o error protection
-                ):
-                    return True
-        return False
-
 
 class M4a(Type):
     """
@@ -75,11 +54,11 @@ class M4a(Type):
         )
 
     def match(self, buf):
-        return (len(buf) > 10 and
+        return (len(buf) > 9 and
                 ((buf[4] == 0x66 and
                     buf[5] == 0x74 and
-                    buf[6] == 0x79 and
-                    buf[7] == 0x70 and
+                    buf[6] == 0x70 and
+                    buf[7] == 0x79 and
                     buf[8] == 0x4D and
                     buf[9] == 0x34 and
                     buf[10] == 0x41) or
