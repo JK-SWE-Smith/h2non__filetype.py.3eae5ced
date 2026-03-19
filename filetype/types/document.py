@@ -27,7 +27,6 @@ class ZippedDocumentBase(Type):
 
     def search_signature(self, buf, start, rangeNum):
         signature = b"PK\x03\x04"
-        length = len(buf)
 
         end = start + rangeNum
         end = length if end > length else end
