@@ -53,50 +53,51 @@ class OpenDocument(ZippedDocumentBase):
 
 class OfficeOpenXml(ZippedDocumentBase):
     def match_document(self, buf):
-        # Check if first file in archive is the identifying file
         ft = self.match_filename(buf, 0x1E)
         if ft:
             return ft
 
-        # Otherwise check that the fist file is one of these
         if (
             not self.compare_bytes(buf, b"[Content_Types].xml", 0x1E)
-            and not self.compare_bytes(buf, b"_rels/.rels", 0x1E)
-            and not self.compare_bytes(buf, b"docProps", 0x1E)
+            or not self.compare_bytes(buf, b"_rels/.rels", 0x1E)
+            or not self.compare_bytes(buf, b"docProps", 0x1E)
         ):
             return
 
-        # Loop through next 3 files and check if they match
-        # NOTE: OpenOffice/Libreoffice orders ZIP entry differently, so check the 4th file
-        # https://github.com/h2non/filetype/blob/d730d98ad5c990883148485b6fd5adbdd378364a/matchers/document.go#L134
         idx = 0
         for i in range(4):
-            # Search for next file header
             idx = self.search_signature(buf, idx + 4, 6000)
             if idx == -1:
                 return
 
-            # Filename is at file header + 30
             ft = self.match_filename(buf, idx + 30)
             if ft:
                 return ft
 
     def match_filename(self, buf, offset):
-        if self.compare_bytes(buf, b"word/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            )
-        if self.compare_bytes(buf, b"ppt/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-            )
-        if self.compare_bytes(buf, b"xl/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            )
+        # ZIP filename length is stored 4 bytes before the filename start
+        # (at offset - 4, since filename starts at local header + 30,
+        # and filename length is at local header + 26)
+        if offset < 4:
+            return None
+
+        # Read filename length (2 bytes, little-endian)
+        filename_length = int.from_bytes(buf[offset - 4:offset - 2], byteorder='little')
+
+        if filename_length == 0:
+            return None
+
+        # Read filename
+        if offset + filename_length > len(buf):
+            return None
+
+        filename = buf[offset:offset + filename_length]
+
+        # Check if filename matches any of the expected Office Open XML patterns
+        if filename == b"[Content_Types].xml" or filename == b"_rels/.rels" or filename.startswith(b"docProps"):
+            return filename
+
+        return None
 
 
 class Doc(Type):
