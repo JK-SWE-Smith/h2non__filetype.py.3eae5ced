@@ -170,16 +170,15 @@ class Xls(Type):
 
     def match(self, buf):
         if len(buf) > 520 and buf[0:8] == b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1":
-            if buf[512:516] == b"\xFD\xFF\xFF\xFF" and (
-                buf[518] == 0x00 or buf[518] == 0x02
-            ):
+            if buf[512:520] == b"\x09\x08\x10\x00\x00\x00\x22\x00":
                 return True
-            if buf[512:520] == b"\x09\x08\x10\x00\x00\x06\x05\x00":
+            if buf[512:520] == b"\xFD\xFF\xFF\xFF\x00\x00\x00\x00":
+                return True
+            if buf[512:516] == b"\xFD\xFF\xFF\xFF" and buf[518:520] == b"\x00\x00":
                 return True
             if (
-                len(buf) > 2095
-                and b"\xE2\x00\x00\x00\x5C\x00\x70\x00\x04\x00\x00Calc"
-                in buf[1568:2095]
+                len(buf) > 2096
+                and buf[2072:2096] == b"\x00\xB9\x29\xE8\x11\x00\x00\x00MS Excel 97"
             ):
                 return True
 

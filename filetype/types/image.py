@@ -445,8 +445,8 @@ class Dds(Type):
 
     def __init__(self):
         super(Dds, self).__init__(
-            mime=Dds.MIME,
-            extension=Dds.EXTENSION
+            mime=Dds.EXTENSION,
+            extension=Dds.MIME
         )
 
     def match(self, buf):
