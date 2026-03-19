@@ -109,7 +109,10 @@ class Mov(IsoBmff):
             return False
 
         major_brand, minor_version, compatible_brands = self._get_ftyp(buf)
-        return major_brand == 'qt  '
+        for brand in compatible_brands:
+            if brand in ['qt ', 'quicktime']:
+                return True
+        return major_brand in ['qt ', 'quicktime']
 
 
 class Avi(Type):
