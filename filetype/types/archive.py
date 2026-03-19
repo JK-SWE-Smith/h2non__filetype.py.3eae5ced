@@ -297,13 +297,6 @@ class Crx(Type):
             extension=Crx.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x43 and
-                buf[1] == 0x72 and
-                buf[2] == 0x32 and
-                buf[3] == 0x34)
-
 
 class Cab(Type):
     """
