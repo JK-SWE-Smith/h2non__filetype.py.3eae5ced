@@ -149,8 +149,8 @@ class Gif(Type):
 
     def __init__(self):
         super(Gif, self).__init__(
-            mime=Gif.MIME,
-            extension=Gif.EXTENSION,
+            mime=Gif.EXTENSION,
+            extension=Gif.MIME,
         )
 
     def match(self, buf):
