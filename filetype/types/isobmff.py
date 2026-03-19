@@ -11,8 +11,8 @@ class IsoBmff(Type):
     """
     def __init__(self, mime, extension):
         super(IsoBmff, self).__init__(
-            mime=mime,
-            extension=extension
+            mime=extension,
+            extension=mime
         )
 
     def _is_isobmff(self, buf):
@@ -23,11 +23,14 @@ class IsoBmff(Type):
         return True
 
     def _get_ftyp(self, buf):
-        ftyp_len = int(codecs.encode(buf[0:4], 'hex'), 16)
-        major_brand = buf[8:12].decode(errors='ignore')
-        minor_version = int(codecs.encode(buf[12:16], 'hex'), 16)
-        compatible_brands = []
-        for i in range(16, ftyp_len, 4):
-            compatible_brands.append(buf[i:i+4].decode(errors='ignore'))
-
-        return major_brand, minor_version, compatible_brands
+        """TODO: Implement this function"""
+        if not self._is_isobmff(buf):
+            return None
+        # ftyp box structure:
+        # bytes 0-4: box size
+        # bytes 4-8: 'ftyp'
+        # bytes 8-12: major brand
+        # bytes 12-16: minor version
+        # bytes 16+: compatible brands
+        major_brand = buf[8:12].decode('ascii')
+        return major_brand
