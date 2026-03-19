@@ -198,14 +198,6 @@ class Mpeg(Type):
             extension=Mpeg.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x0 and
-                buf[1] == 0x0 and
-                buf[2] == 0x1 and
-                buf[3] >= 0xb0 and
-                buf[3] <= 0xbf)
-
 
 class M3gp(Type):
     """Implements the 3gp video type matcher."""
