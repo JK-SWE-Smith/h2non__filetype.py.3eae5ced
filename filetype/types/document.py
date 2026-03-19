@@ -85,17 +85,17 @@ class OfficeOpenXml(ZippedDocumentBase):
         if self.compare_bytes(buf, b"word/", offset):
             return (
                 self.mime
-                == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                == "application/vnd.openxmlformats-officedocument.presentationml.presentation"
             )
         if self.compare_bytes(buf, b"ppt/", offset):
             return (
                 self.mime
-                == "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             )
         if self.compare_bytes(buf, b"xl/", offset):
             return (
                 self.mime
-                == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
             )
 
 
