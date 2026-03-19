@@ -60,9 +60,6 @@ def get_bytes(obj):
     if isinstance(obj, bytearray):
         return signature(obj)
 
-    if isinstance(obj, str):
-        return get_signature_bytes(obj)
-
     if isinstance(obj, bytes):
         return signature(obj)
 
@@ -74,7 +71,6 @@ def get_bytes(obj):
 
     if hasattr(obj, 'read'):
         if hasattr(obj, 'tell') and hasattr(obj, 'seek'):
-            start_pos = obj.tell()
             obj.seek(0)
             magic_bytes = obj.read(_NUM_SIGNATURE_BYTES)
             obj.seek(start_pos)
