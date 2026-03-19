@@ -35,11 +35,6 @@ class ZippedDocumentBase(Type):
         if start >= end:
             return -1
 
-        try:
-            return buf.index(signature, start, end)
-        except ValueError:
-            return -1
-
 
 class OpenDocument(ZippedDocumentBase):
     def match_document(self, buf):
