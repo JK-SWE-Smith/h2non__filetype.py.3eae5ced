@@ -43,12 +43,10 @@ class ZippedDocumentBase(Type):
 
 class OpenDocument(ZippedDocumentBase):
     def match_document(self, buf):
-        # Check if first file in archive is the identifying file
-        if not self.compare_bytes(buf, b"mimetype", 0x1E):
+        if not self.compare_bytes(buf, b"mimetype", 0x26):
             return
 
-        # Check content of mimetype file if it matches current mime
-        return self.compare_bytes(buf, bytes(self.mime, "ASCII"), 0x26)
+        return self.compare_bytes(buf, bytes(self.mime, "ASCII"), 0x1E)
 
 
 class OfficeOpenXml(ZippedDocumentBase):
