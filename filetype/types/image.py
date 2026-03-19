@@ -38,13 +38,26 @@ class Jpx(Type):
         super(Jpx, self).__init__(mime=Jpx.MIME, extension=Jpx.EXTENSION)
 
     def match(self, buf):
+        """TODO: Implement this function"""
         return (
-            len(buf) > 50
-            and buf[0] == 0x00
-            and buf[1] == 0x00
-            and buf[2] == 0x00
-            and buf[3] == 0x0C
-            and buf[16:24] == b"ftypjp2 "
+            (len(buf) > 3 and
+             buf[0] == 0xFF and
+             buf[1] == 0x4F and
+             buf[2] == 0xFF and
+             buf[3] == 0x51) or
+            (len(buf) > 11 and
+             buf[0] == 0x00 and
+             buf[1] == 0x00 and
+             buf[2] == 0x00 and
+             buf[3] == 0x0C and
+             buf[4] == 0x4A and
+             buf[5] == 0x58 and
+             buf[6] == 0x4C and
+             buf[7] == 0x20 and
+             buf[8] == 0x0D and
+             buf[9] == 0x0A and
+             buf[10] == 0x87 and
+             buf[11] == 0x0A)
         )
 
 
@@ -60,24 +73,21 @@ class Jxl(Type):
         super(Jxl, self).__init__(mime=Jxl.MIME, extension=Jxl.EXTENSION)
 
     def match(self, buf):
-        return (
-            (len(buf) > 1 and
-             buf[0] == 0xFF and
-             buf[1] == 0x0A) or
-            (len(buf) > 11 and
-             buf[0] == 0x00 and
-             buf[1] == 0x00 and
-             buf[2] == 0x00 and
-             buf[3] == 0x0C and
-             buf[4] == 0x4A and
-             buf[5] == 0x58 and
-             buf[6] == 0x4C and
-             buf[7] == 0x20 and
-             buf[8] == 0x0D and
-             buf[9] == 0x0A and
-             buf[10] == 0x87 and
-             buf[11] == 0x0A)
-        )
+        """TODO: Implement this function"""
+        # Check for raw JPEG XL codestream (starts with 0xFF 0x0A)
+        if len(buf) > 1 and buf[0] == 0xFF and buf[1] == 0x0A:
+            return True
+    
+        # Check for JPEG XL container format (ISOBMFF)
+        if not self._is_isobmff(buf):
+            return False
+    
+        major_brand, minor_version, compatible_brands = self._get_ftyp(buf)
+        if major_brand == 'jxl ':
+            return True
+        if major_brand in ['mif1', 'msf1'] and 'jxl ' in compatible_brands:
+            return True
+        return False
 
 
 class Apng(Type):
