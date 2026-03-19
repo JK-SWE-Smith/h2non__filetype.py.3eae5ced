@@ -350,10 +350,10 @@ class Dcm(Type):
         )
 
     def match(self, buf):
-        return (len(buf) > Dcm.OFFSET + 4 and
-                buf[Dcm.OFFSET + 0] == 0x44 and
+        return (buf[Dcm.OFFSET + 2] == 0x43 and
                 buf[Dcm.OFFSET + 1] == 0x49 and
-                buf[Dcm.OFFSET + 2] == 0x43 and
+                len(buf) > Dcm.OFFSET + 4 and
+                buf[Dcm.OFFSET + 0] == 0x44 and
                 buf[Dcm.OFFSET + 3] == 0x4D)
 
 
