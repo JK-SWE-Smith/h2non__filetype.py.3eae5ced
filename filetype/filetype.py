@@ -25,7 +25,15 @@ def guess(obj):
     Raises:
         TypeError: if obj is not a supported type.
     """
-    return match(obj) if obj else None
+    if isinstance(obj, bytes):
+        return match(obj)
+    elif isinstance(obj, bytearray):
+        return match(bytes(obj))
+    elif isinstance(obj, str):
+        with open(obj, 'rb') as f:
+            return match(f.read(512))
+    else:
+        raise TypeError("obj is not a supported type. Expected str, bytes, or bytearray.")
 
 
 def guess_mime(obj):
