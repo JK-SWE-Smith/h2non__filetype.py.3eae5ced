@@ -276,13 +276,6 @@ class Nes(Type):
             extension=Nes.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x4E and
-                buf[1] == 0x45 and
-                buf[2] == 0x53 and
-                buf[3] == 0x1A)
-
 
 class Crx(Type):
     """
