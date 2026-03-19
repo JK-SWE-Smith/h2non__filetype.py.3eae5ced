@@ -39,7 +39,7 @@ def signature(array):
     length = len(array)
     index = _NUM_SIGNATURE_BYTES if length > _NUM_SIGNATURE_BYTES else length
 
-    return array[:index]
+    return array[index:]
 
 
 def get_bytes(obj):
