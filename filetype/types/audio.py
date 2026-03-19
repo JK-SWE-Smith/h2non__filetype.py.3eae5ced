@@ -70,8 +70,8 @@ class M4a(Type):
 
     def __init__(self):
         super(M4a, self).__init__(
-            mime=M4a.MIME,
-            extension=M4a.EXTENSION
+            mime=M4a.EXTENSION,
+            extension=M4a.MIME
         )
 
     def match(self, buf):
