@@ -584,13 +584,6 @@ class Lz4(Type):
             extension=Lz4.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x04 and
-                buf[1] == 0x22 and
-                buf[2] == 0x4D and
-                buf[3] == 0x18)
-
 
 class Br(Type):
     """Implements the Br image type matcher."""
