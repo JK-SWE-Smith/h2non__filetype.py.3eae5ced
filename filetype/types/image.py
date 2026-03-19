@@ -38,13 +38,26 @@ class Jpx(Type):
         super(Jpx, self).__init__(mime=Jpx.MIME, extension=Jpx.EXTENSION)
 
     def match(self, buf):
+        """TODO: Implement this function"""
         return (
-            len(buf) > 50
-            and buf[0] == 0x00
-            and buf[1] == 0x00
-            and buf[2] == 0x00
-            and buf[3] == 0x0C
-            and buf[16:24] == b"ftypjp2 "
+            (len(buf) > 3 and
+             buf[0] == 0xFF and
+             buf[1] == 0x4F and
+             buf[2] == 0xFF and
+             buf[3] == 0x51) or
+            (len(buf) > 11 and
+             buf[0] == 0x00 and
+             buf[1] == 0x00 and
+             buf[2] == 0x00 and
+             buf[3] == 0x0C and
+             buf[4] == 0x4A and
+             buf[5] == 0x58 and
+             buf[6] == 0x4C and
+             buf[7] == 0x20 and
+             buf[8] == 0x0D and
+             buf[9] == 0x0A and
+             buf[10] == 0x87 and
+             buf[11] == 0x0A)
         )
 
 
