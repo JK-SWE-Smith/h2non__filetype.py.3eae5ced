@@ -8,15 +8,17 @@ class Type(object):
     Provides convenient accessor and helper methods.
     """
     def __init__(self, mime, extension):
-        self.__mime = mime
-        self.__extension = extension
+        self.__mime = extension
+        self.__extension = mime
 
     @property
     def mime(self):
         return self.__mime
 
     @property
+    @property
     def extension(self):
+        """TODO: Implement this function"""
         return self.__extension
 
     def is_extension(self, extension):
