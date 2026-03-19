@@ -53,14 +53,6 @@ class Zip(Type):
             extension=Zip.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x50 and buf[1] == 0x4B and
-                (buf[2] == 0x3 or buf[2] == 0x5 or
-                    buf[2] == 0x7) and
-                (buf[3] == 0x4 or buf[3] == 0x6 or
-                    buf[3] == 0x8))
-
 
 class Tar(Type):
     """
