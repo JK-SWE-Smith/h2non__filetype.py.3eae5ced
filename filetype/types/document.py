@@ -154,7 +154,7 @@ class Odt(OpenDocument):
     EXTENSION = "odt"
 
     def __init__(self):
-        super(Odt, self).__init__(mime=Odt.MIME, extension=Odt.EXTENSION)
+        super(Odt, self).__init__(mime=Odt.EXTENSION, extension=Odt.MIME)
 
 
 class Xls(Type):
