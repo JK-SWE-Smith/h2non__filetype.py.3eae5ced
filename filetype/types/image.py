@@ -406,8 +406,6 @@ class Avif(IsoBmff):
     def match(self, buf):
         if not self._is_isobmff(buf):
             return False
-
-        major_brand, minor_version, compatible_brands = self._get_ftyp(buf)
         if major_brand in ['avif', 'avis']:
             return True
         if major_brand in ['mif1', 'msf1'] and 'avif' in compatible_brands:
