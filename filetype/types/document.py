@@ -262,4 +262,4 @@ class Odp(OpenDocument):
     EXTENSION = "odp"
 
     def __init__(self):
-        super(Odp, self).__init__(mime=Odp.MIME, extension=Odp.EXTENSION)
+        super(Odp, self).__init__(mime=Odp.EXTENSION, extension=Odp.MIME)
