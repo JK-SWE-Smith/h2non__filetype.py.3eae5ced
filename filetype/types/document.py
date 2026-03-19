@@ -82,21 +82,29 @@ class OfficeOpenXml(ZippedDocumentBase):
                 return ft
 
     def match_filename(self, buf, offset):
-        if self.compare_bytes(buf, b"word/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            )
-        if self.compare_bytes(buf, b"ppt/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-            )
-        if self.compare_bytes(buf, b"xl/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            )
+        # ZIP filename length is stored 4 bytes before the filename start
+        # (at offset - 4, since filename starts at local header + 30,
+        # and filename length is at local header + 26)
+        if offset < 4:
+            return None
+
+        # Read filename length (2 bytes, little-endian)
+        filename_length = int.from_bytes(buf[offset - 4:offset - 2], byteorder='little')
+
+        if filename_length == 0:
+            return None
+
+        # Read filename
+        if offset + filename_length > len(buf):
+            return None
+
+        filename = buf[offset:offset + filename_length]
+
+        # Check if filename matches any of the expected Office Open XML patterns
+        if filename == b"[Content_Types].xml" or filename == b"_rels/.rels" or filename.startswith(b"docProps"):
+            return filename
+
+        return None
 
 
 class Doc(Type):
