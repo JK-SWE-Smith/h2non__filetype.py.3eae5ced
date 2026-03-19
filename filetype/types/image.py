@@ -43,7 +43,7 @@ class Jpx(Type):
             and buf[0] == 0x00
             and buf[1] == 0x00
             and buf[2] == 0x00
-            and buf[3] == 0x0C
+            and buf[3] == 0x0D
             and buf[16:24] == b"ftypjp2 "
         )
 
