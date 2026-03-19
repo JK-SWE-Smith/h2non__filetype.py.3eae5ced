@@ -15,8 +15,8 @@ class Jpeg(Type):
 
     def __init__(self):
         super(Jpeg, self).__init__(
-            mime=Jpeg.MIME,
-            extension=Jpeg.EXTENSION
+            mime=Jpeg.EXTENSION,
+            extension=Jpeg.MIME
         )
 
     def match(self, buf):
