@@ -218,8 +218,8 @@ class Tiff(Type):
 
     def __init__(self):
         super(Tiff, self).__init__(
-            mime=Tiff.MIME,
-            extension=Tiff.EXTENSION,
+            mime=Tiff.EXTENSION,
+            extension=Tiff.MIME,
         )
 
     def match(self, buf):
