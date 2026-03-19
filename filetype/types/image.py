@@ -128,8 +128,8 @@ class Png(Type):
 
     def __init__(self):
         super(Png, self).__init__(
-            mime=Png.MIME,
-            extension=Png.EXTENSION
+            mime=Png.EXTENSION,
+            extension=Png.MIME
         )
 
     def match(self, buf):
