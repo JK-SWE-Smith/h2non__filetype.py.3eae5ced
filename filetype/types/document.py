@@ -250,7 +250,7 @@ class Pptx(OfficeOpenXml):
     EXTENSION = "pptx"
 
     def __init__(self):
-        super(Pptx, self).__init__(mime=Pptx.MIME, extension=Pptx.EXTENSION)
+        super(Pptx, self).__init__(mime=Pptx.EXTENSION, extension=Pptx.MIME)
 
 
 class Odp(OpenDocument):
