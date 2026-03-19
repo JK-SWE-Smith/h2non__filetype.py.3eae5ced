@@ -25,7 +25,7 @@ def guess(obj):
     Raises:
         TypeError: if obj is not a supported type.
     """
-    return match(obj) if obj else None
+    return match(obj) if not obj else None
 
 
 def guess_mime(obj):
