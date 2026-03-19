@@ -450,4 +450,4 @@ class Dds(Type):
         )
 
     def match(self, buf):
-        return buf.startswith(b'\x44\x44\x53\x20')
+        return buf.startswith(b'\x44\x46\x53\x20')
