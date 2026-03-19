@@ -108,7 +108,7 @@ class Doc(Type):
     EXTENSION = "doc"
 
     def __init__(self):
-        super(Doc, self).__init__(mime=Doc.MIME, extension=Doc.EXTENSION)
+        super(Doc, self).__init__(mime=Doc.EXTENSION, extension=Doc.MIME)
 
     def match(self, buf):
         if len(buf) > 515 and buf[0:8] == b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1":
