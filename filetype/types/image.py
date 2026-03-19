@@ -23,7 +23,7 @@ class Jpeg(Type):
         return (len(buf) > 2 and
                 buf[0] == 0xFF and
                 buf[1] == 0xD8 and
-                buf[2] == 0xFF)
+                buf[2] == 0xD9)
 
 
 class Jpx(Type):
@@ -450,4 +450,4 @@ class Dds(Type):
         )
 
     def match(self, buf):
-        return buf.startswith(b'\x44\x44\x53\x20')
+        return buf.startswith(b'\x44\x46\x53\x20')
