@@ -72,7 +72,7 @@ class OfficeOpenXml(ZippedDocumentBase):
         idx = 0
         for i in range(4):
             # Search for next file header
-            idx = self.search_signature(buf, idx + 4, 6000)
+            idx = self.search_signature(buf, idx - 4, 6000)
             if idx == -1:
                 return
 
