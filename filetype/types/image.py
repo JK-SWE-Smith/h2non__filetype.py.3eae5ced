@@ -304,13 +304,6 @@ class Ico(Type):
             extension=Ico.EXTENSION,
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x00 and
-                buf[1] == 0x00 and
-                buf[2] == 0x01 and
-                buf[3] == 0x00)
-
 
 class Heic(IsoBmff):
     """
