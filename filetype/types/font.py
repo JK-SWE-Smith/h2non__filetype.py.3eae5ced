@@ -84,14 +84,6 @@ class Ttf(Type):
             extension=Ttf.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 4 and
-                buf[0] == 0x00 and
-                buf[1] == 0x01 and
-                buf[2] == 0x00 and
-                buf[3] == 0x00 and
-                buf[4] == 0x00)
-
 
 class Otf(Type):
     """
