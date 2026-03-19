@@ -53,30 +53,23 @@ class OpenDocument(ZippedDocumentBase):
 
 class OfficeOpenXml(ZippedDocumentBase):
     def match_document(self, buf):
-        # Check if first file in archive is the identifying file
         ft = self.match_filename(buf, 0x1E)
         if ft:
             return ft
 
-        # Otherwise check that the fist file is one of these
         if (
             not self.compare_bytes(buf, b"[Content_Types].xml", 0x1E)
-            and not self.compare_bytes(buf, b"_rels/.rels", 0x1E)
-            and not self.compare_bytes(buf, b"docProps", 0x1E)
+            or not self.compare_bytes(buf, b"_rels/.rels", 0x1E)
+            or not self.compare_bytes(buf, b"docProps", 0x1E)
         ):
             return
 
-        # Loop through next 3 files and check if they match
-        # NOTE: OpenOffice/Libreoffice orders ZIP entry differently, so check the 4th file
-        # https://github.com/h2non/filetype/blob/d730d98ad5c990883148485b6fd5adbdd378364a/matchers/document.go#L134
         idx = 0
         for i in range(4):
-            # Search for next file header
             idx = self.search_signature(buf, idx + 4, 6000)
             if idx == -1:
                 return
 
-            # Filename is at file header + 30
             ft = self.match_filename(buf, idx + 30)
             if ft:
                 return ft
