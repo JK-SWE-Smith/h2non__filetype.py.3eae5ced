@@ -222,22 +222,11 @@ class Ppt(Type):
         super(Ppt, self).__init__(mime=Ppt.MIME, extension=Ppt.EXTENSION)
 
     def match(self, buf):
-        if len(buf) > 524 and buf[0:8] == b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1":
-            if buf[512:516] == b"\xA0\x46\x1D\xF0":
+        if len(buf) > 520 and buf[0:8] == b"\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1":
+            # Check for PowerPoint Document signature at offset 512
+            if buf[512:527] == b"\x00\x0A\x00\x00\x00MSPowerPointDoc":
                 return True
-            if buf[512:516] == b"\x00\x6E\x1E\xF0":
-                return True
-            if buf[512:516] == b"\x0F\x00\xE8\x03":
-                return True
-            if buf[512:516] == b"\xFD\xFF\xFF\xFF" and buf[522:524] == b"\x00\x00":
-                return True
-            if (
-                len(buf) > 2096
-                and buf[2072:2096]
-                == b"\x00\xB9\x29\xE8\x11\x00\x00\x00MS PowerPoint 97"
-            ):
-                return True
-
+            
         return False
 
 
