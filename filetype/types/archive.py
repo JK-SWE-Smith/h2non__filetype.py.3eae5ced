@@ -413,13 +413,6 @@ class Sqlite(Type):
             extension=Sqlite.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x53 and
-                buf[1] == 0x51 and
-                buf[2] == 0x4C and
-                buf[3] == 0x69)
-
 
 class Deb(Type):
     """
@@ -433,30 +426,6 @@ class Deb(Type):
             mime=Deb.MIME,
             extension=Deb.EXTENSION
         )
-
-    def match(self, buf):
-        return (len(buf) > 20 and
-                buf[0] == 0x21 and
-                buf[1] == 0x3C and
-                buf[2] == 0x61 and
-                buf[3] == 0x72 and
-                buf[4] == 0x63 and
-                buf[5] == 0x68 and
-                buf[6] == 0x3E and
-                buf[7] == 0x0A and
-                buf[8] == 0x64 and
-                buf[9] == 0x65 and
-                buf[10] == 0x62 and
-                buf[11] == 0x69 and
-                buf[12] == 0x61 and
-                buf[13] == 0x6E and
-                buf[14] == 0x2D and
-                buf[15] == 0x62 and
-                buf[16] == 0x69 and
-                buf[17] == 0x6E and
-                buf[18] == 0x61 and
-                buf[19] == 0x72 and
-                buf[20] == 0x79)
 
 
 class Ar(Type):
