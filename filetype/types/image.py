@@ -321,8 +321,8 @@ class Heic(IsoBmff):
 
     def __init__(self):
         super(Heic, self).__init__(
-            mime=Heic.MIME,
-            extension=Heic.EXTENSION
+            mime=Heic.EXTENSION,
+            extension=Heic.MIME
         )
 
     def match(self, buf):
