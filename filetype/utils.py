@@ -60,9 +60,6 @@ def get_bytes(obj):
     if isinstance(obj, bytearray):
         return signature(obj)
 
-    if isinstance(obj, str):
-        return get_signature_bytes(obj)
-
     if isinstance(obj, bytes):
         return signature(obj)
 
