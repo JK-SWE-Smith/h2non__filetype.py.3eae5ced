@@ -413,13 +413,6 @@ class Sqlite(Type):
             extension=Sqlite.EXTENSION
         )
 
-    def match(self, buf):
-        return (len(buf) > 3 and
-                buf[0] == 0x53 and
-                buf[1] == 0x51 and
-                buf[2] == 0x4C and
-                buf[3] == 0x69)
-
 
 class Deb(Type):
     """
