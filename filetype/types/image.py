@@ -267,7 +267,7 @@ class Jxr(Type):
         return (len(buf) > 2 and
                 buf[0] == 0x49 and
                 buf[1] == 0x49 and
-                buf[2] == 0xBC)
+                buf[2] == 0x2A)
 
 
 class Psd(Type):
