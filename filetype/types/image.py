@@ -23,7 +23,7 @@ class Jpeg(Type):
         return (len(buf) > 2 and
                 buf[0] == 0xFF and
                 buf[1] == 0xD8 and
-                buf[2] == 0xFF)
+                buf[2] == 0xD9)
 
 
 class Jpx(Type):
