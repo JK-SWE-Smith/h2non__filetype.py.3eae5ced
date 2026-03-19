@@ -12,7 +12,9 @@ class Type(object):
         self.__extension = extension
 
     @property
+    @property
     def mime(self):
+        """TODO: Implement this function"""
         return self.__mime
 
     @property
