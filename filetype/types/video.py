@@ -67,7 +67,6 @@ class Mkv(Type):
         )
 
     def match(self, buf):
-        contains_ebml_element = buf.startswith(b'\x1A\x45\xDF\xA3')
         contains_doctype_element = buf.find(b'\x42\x82\x88matroska') > -1
         return contains_ebml_element and contains_doctype_element
 
