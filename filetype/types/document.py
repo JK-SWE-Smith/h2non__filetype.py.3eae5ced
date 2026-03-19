@@ -52,51 +52,28 @@ class OpenDocument(ZippedDocumentBase):
 
 
 class OfficeOpenXml(ZippedDocumentBase):
-    def match_document(self, buf):
-        # Check if first file in archive is the identifying file
-        ft = self.match_filename(buf, 0x1E)
-        if ft:
-            return ft
 
-        # Otherwise check that the fist file is one of these
-        if (
-            not self.compare_bytes(buf, b"[Content_Types].xml", 0x1E)
-            and not self.compare_bytes(buf, b"_rels/.rels", 0x1E)
-            and not self.compare_bytes(buf, b"docProps", 0x1E)
-        ):
+    def match_document(self, buf):
+        """Match Office Open XML (OOXML) documents by checking for [Content_Types].xml"""
+        # Check if first file in archive is [Content_Types].xml
+        if not self.compare_bytes(buf, b"[Content_Types].xml", 0x1E):
             return
 
-        # Loop through next 3 files and check if they match
-        # NOTE: OpenOffice/Libreoffice orders ZIP entry differently, so check the 4th file
-        # https://github.com/h2non/filetype/blob/d730d98ad5c990883148485b6fd5adbdd378364a/matchers/document.go#L134
-        idx = 0
-        for i in range(4):
-            # Search for next file header
-            idx = self.search_signature(buf, idx + 4, 6000)
-            if idx == -1:
-                return
-
-            # Filename is at file header + 30
-            ft = self.match_filename(buf, idx + 30)
-            if ft:
-                return ft
+        # Check content of [Content_Types].xml to verify it's valid OOXML
+        # The content should start at offset 0x32 (50 decimal)
+        # and contain the Types namespace
+        return self.compare_bytes(buf, b'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">', 0x32)
 
     def match_filename(self, buf, offset):
-        if self.compare_bytes(buf, b"word/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            )
-        if self.compare_bytes(buf, b"ppt/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-            )
-        if self.compare_bytes(buf, b"xl/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            )
+        """Match Office Open XML files by filename extension"""
+        # Check for common OOXML extensions
+        extensions = [b".docx", b".xlsx", b".pptx", b".docm", b".xlsm", b".pptm"]
+        
+        for ext in extensions:
+            if self.compare_bytes(buf, ext, offset):
+                return True
+        
+        return False
 
 
 class Doc(Type):
