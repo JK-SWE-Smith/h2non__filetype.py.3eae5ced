@@ -195,7 +195,7 @@ class Xlsx(OfficeOpenXml):
     EXTENSION = "xlsx"
 
     def __init__(self):
-        super(Xlsx, self).__init__(mime=Xlsx.MIME, extension=Xlsx.EXTENSION)
+        super(Xlsx, self).__init__(mime=Xlsx.EXTENSION, extension=Xlsx.MIME)
 
 
 class Ods(OpenDocument):
